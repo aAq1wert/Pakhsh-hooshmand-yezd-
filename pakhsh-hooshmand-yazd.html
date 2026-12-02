@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#126b4b">
+<title>پخش هوشمند یزد | کاتالوگ و سفارش عمده</title>
+<style>
+:root{--green:#126b4b;--green2:#19865e;--ink:#17231e;--muted:#68756f;--bg:#f4f7f5;--line:#e2eae5;--gold:#e5b84b}
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.8}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:10px 15px;font-weight:700}
+.top{background:linear-gradient(120deg,#0d5039,#16865d);color:white;padding:22px max(18px,calc((100% - 1150px)/2));}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:15px;background:#ffffff20;display:grid;place-items:center;font-size:26px;border:1px solid #ffffff50}
+.brand h1{font-size:clamp(21px,4vw,30px);margin:0}.brand p{margin:2px 0 0;color:#d9f0e5;font-size:13px}
+.hero{max-width:1150px;margin:20px auto 0;padding:24px;border-radius:20px;background:#ffffff12;border:1px solid #ffffff25}
+.hero h2{margin:0 0 6px;font-size:clamp(21px,4vw,31px)}.hero p{margin:0;color:#e3f4eb}
+.wrap{max-width:1150px;margin:auto;padding:20px 16px 60px}
+.toolbar{display:grid;grid-template-columns:1fr 220px auto;gap:10px;margin-bottom:16px}
+input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;background:white;color:var(--ink);outline-color:var(--green)}
+.tabs{display:flex;gap:8px;overflow:auto;padding:4px 0 14px}.tab{white-space:nowrap;background:white;border:1px solid var(--line);color:#365247}.tab.active{background:var(--green);color:white}
+.notice{background:#fff8e6;border:1px solid #f1dfaa;padding:10px 13px;border-radius:12px;color:#72571a;font-size:13px;margin:12px 0 18px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.card{background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.pic{height:142px;background:linear-gradient(135deg,#eaf4ee,#dcebe2);display:grid;place-items:center;font-size:54px}.pic img{width:100%;height:100%;object-fit:cover}.cardbody{padding:13px;display:flex;flex-direction:column;gap:5px;flex:1}
+.tag{font-size:11px;color:var(--green);font-weight:bold}.card h3{font-size:15px;margin:0}.meta{font-size:12px;color:var(--muted)}.price{font-weight:bold;color:#145d42;margin-top:3px}.actions{display:flex;gap:7px;margin-top:auto;padding-top:8px}.primary{background:var(--green);color:white}.soft{background:#eaf4ee;color:var(--green)}.dark{background:#263b32;color:white}.small{padding:8px 10px;font-size:12px}
+.sectionhead{display:flex;align-items:center;justify-content:space-between;margin:18px 0 12px}.sectionhead h2{font-size:20px;margin:0}
+.empty{padding:35px;text-align:center;background:white;border:1px dashed #cbd9d0;border-radius:15px;color:var(--muted);grid-column:1/-1}
+footer{background:#123d2e;color:#e8f4ed;padding:24px 16px;text-align:center}footer p{margin:4px}
+.fab{position:fixed;left:16px;bottom:16px;z-index:5;box-shadow:0 5px 20px #0002}
+.modal{position:fixed;inset:0;background:#071b13a8;display:none;align-items:center;justify-content:center;padding:15px;z-index:10}.modal.show{display:flex}.panel{background:white;border-radius:18px;padding:20px;width:min(620px,100%);max-height:90vh;overflow:auto}.panel h2{margin:0 0 12px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{display:flex;flex-direction:column;gap:5px;font-size:13px}.field.full{grid-column:1/-1}.rowbtn{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.hidden{display:none!important}.adminbar{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:850px){.grid{grid-template-columns:repeat(3,1fr)}}@media(max-width:620px){.grid{grid-template-columns:repeat(2,1fr);gap:10px}.toolbar{grid-template-columns:1fr 1fr}.toolbar input{grid-column:1/-1}.pic{height:115px}.hero{padding:18px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}}
+@media(max-width:360px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="brand"><div class="logo">🛒</div><div><h1>پخش هوشمند یزد</h1><p>سامانه معرفی محصولات و سفارش‌گیری عمده</p></div></div>
+ <div class="hero"><h2>از تولیدکننده تا فروشگاه شما</h2><p>کاتالوگ متنوع کالاهای خوراکی، نوشیدنی، لبنیات، شوینده و بهداشتی برای فروشگاه‌ها و مراکز پخش در یزد</p></div>
+</header>
+<main class="wrap">
+ <div class="sectionhead"><h2>محصولات بازار</h2><span id="count" class="meta"></span></div>
+ <div class="toolbar"><input id="search" placeholder="جست‌وجوی نام کالا یا برند..."><select id="sort"><option value="default">مرتب‌سازی پیش‌فرض</option><option value="name">نام محصول</option><option value="category">دسته‌بندی</option></select><button class="primary" onclick="openOrder()">ثبت سفارش عمده</button></div>
+ <div class="tabs" id="tabs"></div>
+ <div class="notice">قیمت‌ها و موجودی پس از استعلام تأیید می‌شوند. نمایش برندها به معنی نمایندگی رسمی یا موجودی قطعی نیست.</div>
+ <div class="grid" id="products"></div>
+ <section style="margin-top:30px;background:white;border:1px solid var(--line);border-radius:16px;padding:18px">
+  <h2 style="margin:0 0 5px">درخواست همکاری شرکت‌ها</h2><p class="meta">تولیدکنندگان و تأمین‌کنندگان برای معرفی و بازاریابی محصولات در یزد می‌توانند درخواست همکاری بفرستند.</p>
+  <button class="soft" onclick="openCompany()">ثبت درخواست همکاری</button>
+ </section>
+ <div id="adminArea" class="hidden" style="margin-top:24px;background:white;border:1px solid var(--line);border-radius:16px;padding:16px">
+  <div class="sectionhead"><h2>مدیریت محصولات</h2><div class="adminbar"><button class="primary small" onclick="openProduct()">＋ افزودن محصول</button><button class="soft small" onclick="exportData()">خروجی پشتیبان</button><button class="soft small" onclick="document.getElementById('importFile').click()">بازیابی پشتیبان</button><input id="importFile" type="file" accept="application/json" class="hidden" onchange="importData(event)"></div></div>
+  <p class="meta">محصولات این نسخه در همین مرورگر ذخیره می‌شوند. برای نمایش یکسان روی چند دستگاه و دریافت سفارش‌ها در سرور، باید سایت به هاست و پایگاه داده متصل شود.</p>
+ </div>
+</main>
+<footer><strong>پخش هوشمند یزد</strong><p>بازاریابی و معرفی محصولات به فروشگاه‌ها و مراکز خرید</p><p>تماس و سفارش: 09922440413</p></footer>
+<button class="fab dark" onclick="adminLogin()">⚙ مدیریت</button>
+<div class="modal" id="modal"><div class="panel" id="panel"></div></div>
+<script>
+const PHONE='09922440413', WA='989922440413';
+const cats=['همه محصولات','لبنیات','نوشیدنی‌ها','مواد غذایی','تنقلات و خوراکی‌ها','شوینده و نظافتی','بهداشتی و مراقبتی','پروتئینی و منجمد','سایر محصولات'];
+const seeds=[
+['شیر کم‌چرب','لبنیات','کاله','🥛'],['ماست پرچرب','لبنیات','میهن','🥣'],['پنیر سفید','لبنیات','پگاه','🧀'],['دوغ','لبنیات','دامداران','🥛'],['کره حیوانی','لبنیات','صباح','🧈'],
+['نوشابه خانواده','نوشیدنی‌ها','زمزم','🥤'],['آبمیوه','نوشیدنی‌ها','سن‌ایچ','🧃'],['ماءالشعیر','نوشیدنی‌ها','عالیس','🍺'],['آب معدنی','نوشیدنی‌ها','برندهای متنوع','💧'],['نوشیدنی انرژی‌زا','نوشیدنی‌ها','برندهای متنوع','⚡'],
+['ماکارونی','مواد غذایی','زرماکارون','🍝'],['برنج','مواد غذایی','برندهای متنوع','🍚'],['روغن خوراکی','مواد غذایی','طبیعت','🫗'],['رب گوجه‌فرنگی','مواد غذایی','مهرام','🥫'],['حبوبات بسته‌بندی','مواد غذایی','گلستان','🫘'],
+['چیپس','تنقلات و خوراکی‌ها','چی‌توز','🍟'],['بیسکویت','تنقلات و خوراکی‌ها','شیرین‌عسل','🍪'],['شکلات','تنقلات و خوراکی‌ها','آیدین','🍫'],['کیک و کلوچه','تنقلات و خوراکی‌ها','برندهای متنوع','🧁'],
+['مایع ظرفشویی','شوینده و نظافتی','گلرنگ','🧴'],['پودر لباسشویی','شوینده و نظافتی','تاژ','🫧'],['مایع سفیدکننده','شوینده و نظافتی','برندهای متنوع','🧼'],
+['شامپو','بهداشتی و مراقبتی','اکتیو','🧴'],['خمیردندان','بهداشتی و مراقبتی','صحت','🪥'],['دستمال کاغذی','بهداشتی و مراقبتی','برندهای متنوع','🧻'],
+['مرغ بسته‌بندی','پروتئینی و منجمد','تأمین‌کنندگان مجاز','🍗'],['همبرگر منجمد','پروتئینی و منجمد','برندهای متنوع','🍔'],['سوسیس و کالباس','پروتئینی و منجمد','برندهای متنوع','🌭'],
+['چای','سایر محصولات','برندهای متنوع','🍵'],['قهوه','سایر محصولات','برندهای متنوع','☕'],['عسل','سایر محصولات','برندهای متنوع','🍯']
+];
+let products=JSON.parse(localStorage.getItem('ph_products')||'null')||seeds.map((x,i)=>({id:i+1,name:x[0],cat:x[1],brand:x[2],emoji:x[3],price:'استعلام قیمت',min:'',desc:'برای اطلاع از قیمت عمده و موجودی تماس بگیرید.',image:''}));
+let active='همه محصولات',isAdmin=false;
+const save=()=>localStorage.setItem('ph_products',JSON.stringify(products));
+function renderTabs(){document.getElementById('tabs').innerHTML=cats.map(c=>`<button class="tab ${active===c?'active':''}" onclick="active='${c}';render()">${c}</button>`).join('')}
+function render(){renderTabs();let q=document.getElementById('search').value.trim().toLowerCase();let list=products.filter(p=>(active==='همه محصولات'||p.cat===active)&&[p.name,p.brand,p.cat].join(' ').toLowerCase().includes(q));let sort=document.getElementById('sort').value;if(sort==='name')list.sort((a,b)=>a.name.localeCompare(b.name,'fa'));if(sort==='category')list.sort((a,b)=>a.cat.localeCompare(b.cat,'fa'));document.getElementById('count').textContent=list.length+' کالا';let el=document.getElementById('products');el.innerHTML=list.length?list.map(p=>`<article class="card"><div class="pic">${p.image?`<img src="${p.image}" alt="">`:p.emoji||'📦'}</div><div class="cardbody"><span class="tag">${esc(p.cat)}</span><h3>${esc(p.name)}</h3><div class="meta">برند: ${esc(p.brand||'متنوع')}</div><div class="price">${esc(p.price||'استعلام قیمت')}</div><div class="meta">${p.min?'حداقل سفارش: '+esc(p.min):'قیمت و موجودی با استعلام'}</div><div class="actions"><button class="primary small" onclick="orderProduct(${p.id})">سفارش / استعلام</button>${isAdmin?`<button class="soft small" onclick="editProduct(${p.id})">ویرایش</button><button class="soft small" onclick="delProduct(${p.id})">حذف</button>`:''}</div></div></article>`).join(''):'<div class="empty">محصولی در این دسته یا با این عبارت پیدا نشد.</div>';document.getElementById('adminArea').classList.toggle('hidden',!isAdmin)}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+document.getElementById('search').addEventListener('input',render);document.getElementById('sort').addEventListener('change',render);
+function show(content){document.getElementById('panel').innerHTML=content;document.getElementById('modal').classList.add('show')}
+function closeModal(){document.getElementById('modal').classList.remove('show')}
+document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+function wa(text){window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(text),'_blank')}
+function orderProduct(id){let p=products.find(x=>x.id===id);show(`<h2>درخواست محصول</h2><p>${esc(p.name)} | برند ${esc(p.brand)}</p><div class="field"><label>نام فروشگاه / خریدار</label><input id="buyer" placeholder="نام فروشگاه"></div><div class="field"><label>تعداد یا حجم سفارش</label><input id="qty" placeholder="مثلاً ۱۰ کارتن"></div><div class="field"><label>توضیحات (اختیاری)</label><textarea id="note" rows="2"></textarea></div><div class="rowbtn"><button class="primary" onclick="sendProduct(${id})">ارسال درخواست در واتساپ</button><button class="soft" onclick="closeModal()">انصراف</button></div>`)}
+function sendProduct(id){let p=products.find(x=>x.id===id);wa('درخواست عمده از پخش هوشمند یزد\\nمحصول: '+p.name+'\\nبرند: '+p.brand+'\\nفروشگاه: '+document.getElementById('buyer').value+'\\nتعداد: '+document.getElementById('qty').value+'\\nتوضیحات: '+document.getElementById('note').value);closeModal()}
+function openOrder(){show(`<h2>ثبت سفارش عمده</h2><div class="formgrid"><div class="field"><label>نام فروشگاه</label><input id="obuyer"></div><div class="field"><label>نام و نام خانوادگی</label><input id="oname"></div><div class="field"><label>شماره تماس</label><input id="ophone" inputmode="tel"></div><div class="field"><label>منطقه / آدرس در یزد</label><input id="oaddr"></div><div class="field full"><label>فهرست کالا و تعداد موردنیاز</label><textarea id="olist" rows="4" placeholder="نام کالا، برند و تعداد"></textarea></div></div><div class="rowbtn"><button class="primary" onclick="sendOrder()">ارسال سفارش به واتساپ</button><button class="soft" onclick="closeModal()">انصراف</button></div>`)}
+function sendOrder(){wa('سفارش عمده - پخش هوشمند یزد\\nفروشگاه: '+obuyer.value+'\\nنام: '+oname.value+'\\nتماس: '+ophone.value+'\\nآدرس: '+oaddr.value+'\\nاقلام سفارش:\\n'+olist.value);closeModal()}
+function openCompany(){show(`<h2>درخواست همکاری شرکت‌ها</h2><div class="formgrid"><div class="field"><label>نام شرکت</label><input id="cname"></div><div class="field"><label>نام رابط</label><input id="ccontact"></div><div class="field"><label>شماره تماس</label><input id="cphone"></div><div class="field"><label>گروه محصولات</label><input id="cgroup" placeholder="مثلاً لبنیات"></div><div class="field full"><label>توضیحات همکاری</label><textarea id="cdesc" rows="3"></textarea></div></div><div class="rowbtn"><button class="primary" onclick="sendCompany()">ارسال درخواست</button><button class="soft" onclick="closeModal()">بستن</button></div>`)}
+function sendCompany(){wa('درخواست همکاری شرکت با پخش هوشمند یزد\\nشرکت: '+cname.value+'\\nرابط: '+ccontact.value+'\\nتلفن: '+cphone.value+'\\nگروه کالا: '+cgroup.value+'\\nتوضیحات: '+cdesc.value);closeModal()}
+function adminLogin(){if(isAdmin){isAdmin=false;render();return}show(`<h2>ورود مدیر</h2><p class="meta">رمز اولیه نسخه آزمایشی: 1234</p><div class="field"><label>رمز مدیریت</label><input id="pin" type="password" inputmode="numeric"></div><div class="rowbtn"><button class="primary" onclick="login()">ورود</button><button class="soft" onclick="closeModal()">انصراف</button></div>`)}
+function login(){if(document.getElementById('pin').value==='1234'){isAdmin=true;closeModal();render()}else alert('رمز نادرست است')}
+function openProduct(p={}){show(`<h2>${p.id?'ویرایش محصول':'افزودن محصول'}</h2><div class="formgrid"><div class="field"><label>نام محصول</label><input id="pn" value="${esc(p.name||'')}"></div><div class="field"><label>برند</label><input id="pb" value="${esc(p.brand||'')}"></div><div class="field"><label>دسته‌بندی</label><select id="pc">${cats.slice(1).map(c=>`<option ${p.cat===c?'selected':''}>${c}</option>`).join('')}</select></div><div class="field"><label>قیمت / وضعیت قیمت</label><input id="pp" value="${esc(p.price||'استعلام قیمت')}" placeholder="استعلام قیمت یا مبلغ"></div><div class="field"><label>حداقل سفارش</label><input id="pm" value="${esc(p.min||'')}" placeholder="مثلاً ۵ کارتن"></div><div class="field"><label>ایموجی جایگزین عکس</label><input id="pe" value="${esc(p.emoji||'📦')}"></div><div class="field full"><label>آدرس عکس اینترنتی (اختیاری)</label><input id="pi" value="${esc(p.image||'')}" placeholder="https://..."></div><div class="field full"><label>توضیحات</label><textarea id="pd" rows="2">${esc(p.desc||'')}</textarea></div></div><div class="rowbtn"><button class="primary" onclick="saveProduct(${p.id||0})">ذخیره محصول</button><button class="soft" onclick="closeModal()">انصراف</button></div>`)}
+function editProduct(id){openProduct(products.find(p=>p.id===id))}
+function saveProduct(id){let obj={id:id||Date.now(),name:pn.value.trim(),brand:pb.value.trim()||'متنوع',cat:pc.value,price:pp.value.trim()||'استعلام قیمت',min:pm.value.trim(),emoji:pe.value.trim()||'📦',image:pi.value.trim(),desc:pd.value.trim()};if(!obj.name){alert('نام محصول را وارد کنید');return}if(id)products=products.map(p=>p.id===id?obj:p);else products.unshift(obj);save();closeModal();render()}
+function delProduct(id){if(confirm('این محصول حذف شود؟')){products=products.filter(p=>p.id!==id);save();render()}}
+function exportData(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(products,null,2)],{type:'application/json'}));a.download='pakhsh-hooshmand-products.json';a.click();URL.revokeObjectURL(a.href)}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!Array.isArray(x))throw 0;products=x;save();render();alert('اطلاعات بازیابی شد')}catch{alert('فایل معتبر نیست')}};r.readAsText(f)}
+render();
+</script>
+</body></html>
