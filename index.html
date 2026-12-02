@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>پخش هوشمند یزد</title>
+<style>
+:root{--green:#087f5b;--dark:#07533f;--bg:#f4f8f6;--gold:#e5b94b}
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:var(--bg);color:#18352c}
+header{background:linear-gradient(120deg,var(--dark),var(--green));color:white;padding:22px 16px}
+.wrap{max-width:1100px;margin:auto;padding:0 14px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-size:25px;margin:0 0 8px}.sub{opacity:.9;font-size:13px}
+button,.btn{border:0;border-radius:10px;padding:11px 15px;background:var(--green);color:white;font-size:14px;cursor:pointer}
+button:hover,.btn:hover{filter:brightness(.94)}.adminBtn{background:#fff;color:var(--dark);font-weight:bold}
+main{padding:20px 0}.tools{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}
+input,select,textarea{font:inherit;padding:11px;border:1px solid #d5e1dc;border-radius:9px;background:#fff;min-width:0}
+#search{flex:1;min-width:180px}.filters{display:flex;gap:8px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:13px}
+.card{background:#fff;border:1px solid #e4eee9;border-radius:14px;overflow:hidden;box-shadow:0 3px 12px #164c3510}
+.pic{height:135px;background:#eaf3ef;display:flex;align-items:center;justify-content:center;font-size:50px;color:#4b806c}
+.pic img{width:100%;height:100%;object-fit:cover}.info{padding:13px}.info h3{margin:0 0 7px;font-size:16px}.muted{color:#71847c;font-size:12px}.price{color:var(--green);font-weight:bold;margin:10px 0}
+.order{display:block;text-align:center;text-decoration:none;background:#e9f6f0;color:var(--dark);padding:10px;border-radius:9px;font-weight:bold}
+.empty{padding:35px;text-align:center;color:#71847c;background:#fff;border-radius:12px}
+footer{text-align:center;padding:25px;color:#71847c;font-size:12px}
+.modal{display:none;position:fixed;inset:0;background:#071b15b8;z-index:10;padding:14px;overflow:auto}
+.panel{max-width:720px;margin:25px auto;background:#fff;border-radius:16px;padding:18px}
+.panelHead{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #e5eee9;padding-bottom:12px;margin-bottom:14px}
+.close{background:#edf3f0;color:#234;border-radius:50%;width:38px;height:38px;padding:0;font-size:20px}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.formgrid label{display:flex;flex-direction:column;gap:6px;font-size:13px}
+.formgrid .wide{grid-column:1/-1}textarea{min-height:75px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.secondary{background:#eaf2ee;color:#164b38}.danger{background:#b42318}
+.productAdmin{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px;border:1px solid #e5eee9;border-radius:10px;margin:8px 0}
+.productAdmin small{display:block;color:#71847c;margin-top:4px}
+.notice{background:#fff8df;border:1px solid #f1df9b;padding:10px;border-radius:9px;font-size:12px;line-height:1.8;margin:12px 0}
+@media(max-width:560px){h1{font-size:21px}.formgrid{grid-template-columns:1fr}.formgrid .wide{grid-column:auto}.productAdmin{align-items:flex-start}.productAdmin button{padding:9px}}
+</style></head>
+<body>
+<header><div class="wrap top"><div><h1>پخش هوشمند یزد</h1><div class="sub">بازار عمده محصولات غذایی، لبنیات، نوشیدنی و شوینده</div></div><button class="adminBtn" id="adminOpen">⚙ مدیریت محصولات</button></div></header>
+<main class="wrap">
+<div class="tools"><input id="search" placeholder="جست‌وجوی نام محصول یا برند..."><select id="category"><option value="">همه دسته‌بندی‌ها</option><option>مواد غذایی</option><option>لبنیات</option><option>نوشیدنی</option><option>تنقلات و شیرینی</option><option>شوینده و بهداشتی</option><option>پروتئینی و منجمد</option><option>حبوبات و برنج</option><option>سایر محصولات</option></select></div>
+<div id="products" class="grid"></div>
+</main><footer>پخش هوشمند یزد | ثبت سفارش و استعلام قیمت از طریق واتساپ</footer>
+
+<div class="modal" id="loginModal"><div class="panel" style="max-width:390px"><div class="panelHead"><b>ورود به مدیریت</b><button class="close" data-close="loginModal">×</button></div><label>رمز مدیریت</label><input id="password" type="password" style="width:100%;margin:8px 0" placeholder="رمز را وارد کنید"><div id="loginError" style="color:#b42318;font-size:12px"></div><button id="loginBtn" style="width:100%;margin-top:10px">ورود</button></div></div>
+
+<div class="modal" id="adminModal"><div class="panel"><div class="panelHead"><div><b>پنل مدیریت محصولات</b><div class="muted">افزودن، ویرایش و حذف محصولات</div></div><button class="close" data-close="adminModal">×</button></div>
+<div class="notice">محصولات این نسخه در حافظه همین مرورگر ذخیره می‌شوند. برای نگهداری دائمی و نمایش یکسان در همه گوشی‌ها، سایت باید به پایگاه داده آنلاین متصل شود.</div>
+<h3 id="formTitle">افزودن محصول جدید</h3>
+<form id="productForm"><input type="hidden" id="editId"><div class="formgrid">
+<label>نام محصول *<input id="pname" required placeholder="مثلاً شیر پرچرب"></label>
+<label>برند<input id="brand" placeholder="مثلاً میهن"></label>
+<label>دسته‌بندی<select id="pcat"><option>مواد غذایی</option><option>لبنیات</option><option>نوشیدنی</option><option>تنقلات و شیرینی</option><option>شوینده و بهداشتی</option><option>پروتئینی و منجمد</option><option>حبوبات و برنج</option><option>سایر محصولات</option></select></label>
+<label>قیمت / وضعیت<input id="price" placeholder="استعلام قیمت"></label>
+<label>حداقل سفارش<input id="minimum" placeholder="مثلاً ۱ کارتن"></label>
+<label>لینک تصویر (اختیاری)<input id="photo" placeholder="https://..."></label>
+<label class="wide">توضیحات<textarea id="description" placeholder="توضیحات محصول"></textarea></label>
+</div><div class="actions"><button type="submit" id="saveBtn">ذخیره محصول</button><button type="button" class="secondary" id="resetForm">پاک کردن فرم</button></div></form>
+<hr style="border:0;border-top:1px solid #e5eee9;margin:20px 0"><h3>فهرست محصولات</h3><div id="adminList"></div>
+<div class="actions"><button class="secondary" id="exportBtn">خروجی پشتیبان</button><label class="btn secondary" for="importFile">بازیابی پشتیبان</label><input type="file" id="importFile" accept="application/json" hidden></div>
+</div></div>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const KEY='pakhsh_hooshmand_yazd_products_v2';
+let items=[];
+try{items=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(items))items=[];}catch(e){items=[];}
+if(!items.length){items=[
+{id:'a1',name:'شیر پرچرب',brand:'میهن',category:'لبنیات',price:'استعلام قیمت',minimum:'۱ کارتن',photo:'',description:'شیر تازه و پرمصرف',emoji:'🥛'},
+{id:'a2',name:'نوشابه خانواده',brand:'زمزم',category:'نوشیدنی',price:'استعلام قیمت',minimum:'۱ بسته',photo:'',description:'انواع نوشابه',emoji:'🥤'},
+{id:'a3',name:'ماکارونی',brand:'زر ماکارون',category:'مواد غذایی',price:'استعلام قیمت',minimum:'۱ کارتن',photo:'',description:'انواع ماکارونی',emoji:'🍝'},
+{id:'a4',name:'مایع ظرفشویی',brand:'گلرنگ',category:'شوینده و بهداشتی',price:'استعلام قیمت',minimum:'۱ کارتن',photo:'',description:'انواع شوینده',emoji:'🧴'}
+];save();}
+function save(){localStorage.setItem(KEY,JSON.stringify(items));}
+function render(){
+const q=$('search').value.trim().toLowerCase(),cat=$('category').value;
+const list=items.filter(p=>(!cat||p.category===cat)&&(!q||[p.name,p.brand,p.category].join(' ').toLowerCase().includes(q)));
+$('products').innerHTML=list.length?list.map(p=>`<article class="card"><div class="pic">${p.photo?`<img src="${esc(p.photo)}" alt="">`: (p.emoji||'🛒')}</div><div class="info"><h3>${esc(p.name)}</h3><div class="muted">${esc(p.brand||'')}${p.brand?' · ':''}${esc(p.category)}</div><div class="price">${esc(p.price||'استعلام قیمت')}</div><div class="muted">حداقل سفارش: ${esc(p.minimum||'توافقی')}</div><p class="muted">${esc(p.description||'')}</p><a class="order" target="_blank" href="https://wa.me/989922440413?text=${encodeURIComponent('سلام، برای محصول '+p.name+' استعلام قیمت و ثبت سفارش دارم.')}">استعلام و سفارش در واتساپ</a></div></article>`).join(''):'<div class="empty" style="grid-column:1/-1">محصولی پیدا نشد.</div>';
+}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function show(id){$(id).style.display='block';}
+function hide(id){$(id).style.display='none';}
+$('adminOpen').addEventListener('click',()=>{ $('password').value='';$('loginError').textContent='';show('loginModal');});
+$('loginBtn').addEventListener('click',()=>{if($('password').value==='1234'){hide('loginModal');renderAdmin();show('adminModal');}else{$('loginError').textContent='رمز واردشده صحیح نیست.';}});
+$('password').addEventListener('keydown',e=>{if(e.key==='Enter')$('loginBtn').click();});
+document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>hide(b.dataset.close)));
+['search','category'].forEach(id=>$(id).addEventListener('input',render));
+function reset(){ $('productForm').reset();$('editId').value='';$('formTitle').textContent='افزودن محصول جدید';$('saveBtn').textContent='ذخیره محصول';}
+$('resetForm').addEventListener('click',reset);
+$('productForm').addEventListener('submit',e=>{
+e.preventDefault();
+const id=$('editId').value||('p'+Date.now());
+const old=items.find(x=>x.id===id);
+const p={id,name:$('pname').value.trim(),brand:$('brand').value.trim(),category:$('pcat').value,price:$('price').value.trim()||'استعلام قیمت',minimum:$('minimum').value.trim()||'توافقی',photo:$('photo').value.trim(),description:$('description').value.trim(),emoji:old?.emoji||'🛒'};
+if(old)items=items.map(x=>x.id===id?p:x);else items.unshift(p);
+save();reset();render();renderAdmin();alert('محصول با موفقیت ذخیره شد.');
+});
+function renderAdmin(){
+$('adminList').innerHTML=items.length?items.map(p=>`<div class="productAdmin"><div><b>${esc(p.name)}</b><small>${esc(p.brand)} · ${esc(p.category)} · ${esc(p.price)}</small></div><div class="actions" style="margin:0"><button class="secondary" data-edit="${esc(p.id)}">ویرایش</button><button class="danger" data-delete="${esc(p.id)}">حذف</button></div></div>`).join(''):'<div class="empty">هنوز محصولی ثبت نشده است.</div>';
+$('adminList').querySelectorAll('[data-edit]').forEach(b=>b.addEventListener('click',()=>{const p=items.find(x=>x.id===b.dataset.edit);if(!p)return;$('editId').value=p.id;$('pname').value=p.name;$('brand').value=p.brand;$('pcat').value=p.category;$('price').value=p.price;$('minimum').value=p.minimum;$('photo').value=p.photo;$('description').value=p.description;$('formTitle').textContent='ویرایش محصول';$('saveBtn').textContent='ثبت تغییرات';window.scrollTo({top:0,behavior:'smooth'});}));
+$('adminList').querySelectorAll('[data-delete]').forEach(b=>b.addEventListener('click',()=>{if(confirm('این محصول حذف شود؟')){items=items.filter(x=>x.id!==b.dataset.delete);save();render();renderAdmin();}}));
+}
+$('exportBtn').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(items,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='backup-pakhsh-hooshmand.json';a.click();URL.revokeObjectURL(a.href);});
+$('importFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());if(!Array.isArray(data))throw Error();items=data;save();render();renderAdmin();alert('پشتیبان بازیابی شد.');}catch(err){alert('فایل پشتیبان معتبر نیست.');}e.target.value='';});
+render();
+})();
+</script></body></html>
